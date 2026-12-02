@@ -35,7 +35,7 @@ void Pop(Stack* stack) {
     delete last;
 }
 
-char* Top(const Stack* stack) {
+const char* Top(const Stack* stack) {
     if (stack == nullptr or stack->head == nullptr) return nullptr;
     return stack->head->str;
 }
@@ -48,19 +48,7 @@ size_t Size(const Stack* stack) {
 void Clear(Stack* stack) {
     if (stack == nullptr) return;
 
-    NodeString* top = stack->head;
-    if (top == nullptr) return;
-
-    NodeString* next_top = top->next;
-    while( top->next != nullptr) {
-        delete[] top->str;
-        delete top;
-        top = next_top;
-        next_top = top->next;
+    while( stack->head != nullptr) {
+        Pop(stack);
     }
-
-    delete[] top->str;
-    delete top;
-    stack->size = 0;
-    stack->head = nullptr;
 }
